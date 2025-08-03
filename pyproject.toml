@@ -1,0 +1,33 @@
+[project]
+name = "lvquant"
+version = "0.1.0"
+description = "基于礼佛摩尔思想的A股趋势策略量化实现"
+authors = [
+    { name = "Your Name", email = "you@example.com" },
+]
+requires-python = ">=3.8"
+dependencies = [
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+]
+
+[project.optional-dependencies]
+# 测试环境依赖: pip install "lvquant[test]"
+test = [
+    "pytest>=7.0.0",
+]
+
+[tool.setuptools]
+packages = ["lvquant"]
+# 真实数据源依赖: pip install "lvquant[data]"
+data = [
+    "akshare",
+    "tushare",
+    "baostock",
+]
+
+[tool.pytest.ini_options]
+# 将项目根目录加入python-path，确保测试脚本能正确导入lvquant包
+pythonpath = [
+  ".",
+]
